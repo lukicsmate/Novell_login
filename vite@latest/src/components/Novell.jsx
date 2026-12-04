@@ -1,15 +1,18 @@
 import { useState } from 'react'
+
+const initialFormData = {
+    userName: '',
+    Password:'',
+    City:'',
+    role: '',
+    WebServer:'',
+    Mail: false,
+    Payroll: false,
+    Self_service: false
+}
+
 export default function Novell(){
-    const [formData, setFormData] = useState({
-        userName: '',
-        Password:'',
-        City:'',
-        role: '',
-        WebServer:'',  
-        Mail: false,
-        Payroll: false,
-        Self_service: false
-    })
+    const [formData, setFormData] = useState(initialFormData)
     const handleChange = (e) => {
         const { name, value, type, checked } = e.target
         setFormData(prevState => ({
@@ -23,8 +26,12 @@ export default function Novell(){
         console.log(formData)
     }
 
+    const handleReset = () => {
+        setFormData(initialFormData)
+    }
+
     return(
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} onReset={handleReset}>
         <table>
             <tbody>
 
@@ -78,6 +85,9 @@ export default function Novell(){
             <tr>
                 <td colSpan="2" className="button-row">
                     <input type="submit" value="Login"/>
+                </td>
+                <td colSpan="2" className="button-row">
+                    <input type="reset" value="Reset"/>
                 </td>
             </tr>
             </tbody>
